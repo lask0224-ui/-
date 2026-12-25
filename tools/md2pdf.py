@@ -340,7 +340,7 @@ def build_html(md_text, section, font_dir, toc_pages=None, size="A4", series="ì„
                   lambda m: ('<table class="keep">' if m.group(1).count("<tr>") <= 11 else "<table>") + m.group(1) + "</table>",
                   body, flags=re.S)
     body = decorate(body)
-    body = re.sub(r"<p>(<strong>[^<]{1,40}</strong>)</p>", r'<p class="lead">\1</p>', body)
+    body = re.sub(r'<p>(<strong>(?:[^<]|<span class="ref">[^<]*</span>){1,40}</strong>)</p>', r'<p class="lead">\1</p>', body)
     body = re.sub(r"<h2>(\d+)\.\s*", r'<h2><span class="no">\1</span>', body)
     body = re.sub(r"<h2>(\d+ê°•)\s+", r'<h2><span class="no lec">\1</span>', body)
     heads = [re.sub(r"<span class=\"mk[^>]*>.*?</span>|<[^>]+>", " ",
