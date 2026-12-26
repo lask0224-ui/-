@@ -341,6 +341,8 @@ def build_html(md_text, section, font_dir, toc_pages=None, size="A4", series="�
                   body, flags=re.S)
     body = decorate(body)
     body = re.sub(r'<p>(<strong>(?:[^<]|<span class="ref">[^<]*</span>){1,40}</strong>)</p>', r'<p class="lead">\1</p>', body)
+    # 표 바로 앞의 제목은 길어도 표와 붙인다
+    body = re.sub(r"<p>(<strong>(?:(?!</strong>|</p>).)+</strong>)</p>(\s*<table)", r'<p class="lead">\1</p>\2', body)
     body = re.sub(r"<h2>(\d+)\.\s*", r'<h2><span class="no">\1</span>', body)
     body = re.sub(r"<h2>(\d+강)\s+", r'<h2><span class="no lec">\1</span>', body)
     heads = [re.sub(r"<span class=\"mk[^>]*>.*?</span>|<[^>]+>", " ",

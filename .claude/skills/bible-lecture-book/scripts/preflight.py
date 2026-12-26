@@ -57,7 +57,7 @@ def main():
     for ln, line in enumerate(text.split("\n"), 1):
         for m in re.finditer(r"〔[^〕]*〕|\[T\d+\]", line):
             bad.append(f"원고 {ln}행: 책에 쓰지 않는 표시 {m.group(0)}")
-        for m in re.finditer(r"강사|강의|수강생|녹음|전사본|\d+강(?![가-힣])|(?:지난|다음|이번|첫) 강(?![가-힣])", line):
+        for m in re.finditer(r"강사|강의|수강생|녹음|전사본|칠판|(?:이번|이) 학교|\d+강(?![가-힣])|(?:지난|다음|이번|첫) 강(?![가-힣])", line):
             bad.append(f"원고 {ln}행: 강의가 드러나는 표현 ‘{m.group(0)}’")
     for part in re.split(r"^## ", text, flags=re.M)[1:]:
         if re.match(r"\d+\.", part) and not re.search(r"^\*\*정리 — ", part, re.M):
