@@ -48,7 +48,7 @@ def main():
         ranges.append((b, int(lo or 0), int(hi or lo or 999)))
     lecture, seen, bad, missing = 0, 0, 0, set()
     for ln, line in enumerate(open(a.md, encoding="utf-8"), 1):
-        h = re.match(r"## (\d+)강", line)
+        h = re.match(r"## (\d+)(?:강|\.)", line)
         if h:
             lecture = int(h.group(1))
         for m in QUOTE.finditer(line):
